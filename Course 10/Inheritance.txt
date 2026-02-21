@@ -1,0 +1,186 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class clsPerson
+{
+private:
+	int _ID;
+	string _firstName;
+	string _lastName;
+	string _title;
+	string _email;
+	string _phone;
+	double _salary;
+	string _department;
+
+public:
+
+	clsPerson(int _ID, string _firstName, string _lastName, string _email, string _phone)
+	{
+		this->_ID = _ID;
+		this->_firstName = _firstName;
+		this->_lastName = _lastName;
+		this->_email = _email;
+		this->_phone = _phone;
+	}
+
+	int get_ID()
+	{
+		return _ID;
+	}
+
+	void set_first_name(string _firstName)
+	{
+		this->_firstName = _firstName;
+	}
+
+	string get_first_name()
+	{
+		return _firstName;
+	}
+
+	void set_last_name(string _lastName)
+	{
+		this->_lastName = _lastName;
+	}
+
+	string get_last_name()
+	{
+		return _lastName;
+	}
+
+	void set_email(string _email)
+	{
+		this->_email = _email;
+	}
+
+	string get_email()
+	{
+		return _email;
+	}
+
+	void set_phone(string _phone)
+	{
+		this->_phone = _phone;
+	}
+
+	string get_phone()
+	{
+		return _phone;
+	}
+
+	string get_full_name()
+	{
+		return _firstName + _lastName;
+	}
+
+	void send_email(string subject, string body)
+	{
+		cout << "The following message sent successfully to email: " << _email << endl;
+		cout << "Subject: " << subject << endl;
+		cout << "Body   : " << body << endl << endl;
+	}
+
+	void send_SMS(string SMS)
+	{
+		cout << "The following SMS sent sccessfully to phone: " << _phone << endl;
+		cout << SMS << endl;
+	}
+
+	void print()
+	{
+		cout << "ID                        : " << _ID << endl;
+		cout << "First Name                : " << _firstName << endl;
+		cout << "Last Name                 : " << _lastName << endl;
+		cout << "Full Name                 : " << _firstName + " " + _lastName << endl;
+		cout << "Email                     : " << _email << endl;
+		cout << "Phone                     : " << _phone << endl;
+	}
+};
+
+class clsEmployee : public clsPerson
+{
+private:
+	string _title;
+	double _salary;
+	string _department;
+
+public:
+	clsEmployee(int _ID, string _firstName, string _lastName, string _email, string _phone, string title, string department, double salary) 
+		: clsPerson(_ID, _firstName, _lastName, _email, _phone)
+	{
+		this->_title = _title;
+		this->_department = department;
+		this->_salary = salary;
+	}
+
+
+	void set_title(string _title)
+	{
+		this->_title = _title;
+	}
+
+	string get_title()
+	{
+		return _title;
+	}
+
+	void set_department(string _department)
+	{
+		this->_department = _department;
+	}
+
+	string get_department()
+	{
+		return _department;
+	}
+
+	void set_salary(double _salary)
+	{
+		this->_salary = _salary;
+	}
+
+	double get_salary()
+	{
+		return _salary;
+	}
+
+	void print()
+	{
+		clsPerson::print();
+		cout << "Title                     : " << _title << endl;
+		cout << "Department                : " << _department << endl;
+		cout << "Salary                    : " << _salary << endl;
+	}
+};
+
+class clsDeveloper : public clsEmployee
+{
+private:
+	string _mainProgrammingLanguage;
+
+public:
+	clsDeveloper(int _ID, string _firstName, string _lastName, string _email, string _phone, string _title, string _department, double _salary, string _mainProgrammingLanguage)
+		: clsEmployee(_ID, _firstName, _lastName, _email, _phone, _title, _department, _salary)
+	{
+		this->_mainProgrammingLanguage = _mainProgrammingLanguage;
+	}
+
+	void set_main_programming_language(string _mainProgrammingLanguage)
+	{
+		this->_mainProgrammingLanguage = _mainProgrammingLanguage;
+	}
+
+	void print()
+	{
+		clsEmployee::print();
+		cout << "Main Programming Language : " << _mainProgrammingLanguage << endl;
+	}
+};
+
+int main()
+{
+	clsDeveloper developer1(10, "Mohammed", "Abu-Hadhoud", "A@a.com", "8298982", "Web Developer", "ProgrammingAdvices", 5000, "C++");
+	developer1.print();
+}

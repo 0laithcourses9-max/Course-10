@@ -1,0 +1,59 @@
+#include <iostream>
+using namespace std;
+
+class clsPerson
+{
+    class clsAddress
+    {
+    public:
+        string addressLine1;
+        string addressLine2;
+        string city;
+        string country;
+
+        clsAddress(string addressLine1, string addressLine2, string city, string country)
+        {
+            this->addressLine1 = addressLine1;
+            this->addressLine2 = addressLine2;
+            this->city = city;
+            this->country = country;
+        }
+
+        void Print()
+        {
+            cout << "\nAddress:\n";
+            cout << addressLine1 << endl;
+            cout << addressLine2 << endl;
+            cout << city << endl;
+            cout << country << endl;
+        }
+    };
+
+public:
+    string fullName;
+    clsAddress address;
+
+    void set_full_name(string fullName)
+    {
+        this->fullName = fullName;
+    }
+
+    string get_full_name()
+    {
+        return fullName;
+    }
+
+
+    clsPerson(string fullName, string addressLine1, string addressLine2, string city, string country)
+        : address(addressLine1, addressLine2, city, country)
+    {
+        this->fullName = fullName;
+    }
+
+};
+
+int main()
+{
+    clsPerson person1("Mohammed Abu-Hadhoud", "Building 10", "Queen Rania Street", "Amman", "Jordan");
+    person1.address.Print();
+}

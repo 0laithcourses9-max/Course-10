@@ -1,0 +1,102 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class clsPerson
+{
+private:
+	int _ID;
+	string _firstName;
+	string _lastName;
+	string _title;
+	string _email;
+	string _phone;
+	double _salary;
+	string _department;
+
+public:
+	clsPerson(int _ID, string _firstName, string _lastName, string _email, string _phone)
+	{
+		this->_ID = _ID;
+		this->_firstName = _firstName;
+		this->_lastName = _lastName;
+		this->_email = _email;
+		this->_phone = _phone;
+	}
+
+	int get_ID()
+	{
+		return _ID;
+	}
+
+	void set_first_name(string _firstName)
+	{
+		this->_firstName = _firstName;
+	}
+
+	string get_first_name()
+	{
+		return _firstName;
+	}
+
+	void set_last_name(string _lastName)
+	{
+		this->_lastName = _lastName;
+	}
+
+	string get_last_name()
+	{
+		return _lastName;
+	}
+
+	void set_email(string _email)
+	{
+		this->_email = _email;
+	}
+
+	string get_email()
+	{
+		return _email;
+	}
+
+	void set_phone(string _phone)
+	{
+		this->_phone = _phone;
+	}
+
+	string get_phone()
+	{
+		return _phone;
+	}
+
+	string get_full_name()
+	{
+		return _firstName + _lastName;
+	}
+
+	void send_email(string subject, string body)
+	{
+		cout << "The following message sent successfully to email: " << _email << endl;
+		cout << "Subject: " << subject << endl;
+		cout << "Body   : " << body << endl << endl;
+	}
+
+	void send_SMS(string SMS)
+	{
+		cout << "The following SMS sent sccessfully to phone: " << _phone << endl;
+		cout << SMS << endl;
+	}
+
+	void print()
+	{
+		cout << "Info: \n\n";
+		cout << string(20, '_') << endl;
+		cout << "ID        : " << _ID << endl;
+		cout << "First Name: " << _firstName << endl;
+		cout << "Last Name : " << _lastName << endl;
+		cout << "Full Name : " << _firstName + " " + _lastName << endl;
+		cout << "Email     : " << _email << endl;
+		cout << "Phone     : " << _phone << endl;
+		cout << string(20, '_') << endl;
+	}
+};

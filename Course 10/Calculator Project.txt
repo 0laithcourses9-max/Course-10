@@ -1,0 +1,93 @@
+#include <iostream>
+using namespace std;
+
+class clsCalculator
+{
+private:
+	double _result = 0;
+	double _lastNumber = 0;
+	string _lastOperation = "Clear";
+	double _previousResult = 0;
+
+public:
+	void Add(double numberToAdd)
+	{
+		_lastNumber = numberToAdd;
+		_previousResult = _result;
+		_lastOperation = "Adding";
+		_result += numberToAdd;
+	}
+
+	void Subtract(int numberToSubtract)
+	{
+		_lastNumber = numberToSubtract;
+		_previousResult = _result;
+		_lastOperation = "Subtracting";
+		_result -= numberToSubtract;
+	}
+
+	void Mulitply(int numberToMultiply)
+	{
+		_lastNumber = numberToMultiply;
+		_previousResult = _result;
+		_lastOperation = "Multiplying";
+		_result *= numberToMultiply;
+	}
+
+	void Divide(int numberToDivide)
+	{
+		if (numberToDivide == 0)
+			numberToDivide = 1;
+
+		_lastNumber = numberToDivide;
+		_previousResult = _result;
+		_lastOperation = "Dividing";
+		_result /= numberToDivide;
+	}
+
+	void clear()
+	{
+		_lastNumber = 0;
+		_previousResult = 0;
+		_lastOperation = "Clear";
+		_result = 0;
+	}
+
+	void cancel_last_operation()
+	{
+		_lastNumber = 0;
+		_lastOperation = "Cancelling Last Operation";
+		_result = _previousResult;
+	}
+
+	void print_result()
+	{
+		cout << "Result After " << _lastOperation << " " << _lastNumber << " is: " << _result << endl;
+	}
+};
+
+int main()
+{
+	clsCalculator c1;
+
+	c1.Add(100);
+	c1.print_result();
+
+	c1.Subtract(10);
+	c1.print_result();
+	
+	c1.Mulitply(10);
+	c1.print_result();
+
+	c1.Divide(30);
+	c1.print_result();
+
+	c1.Divide(0);
+	c1.print_result();
+
+	c1.cancel_last_operation();
+	c1.print_result();
+
+	c1.clear();
+	c1.print_result();
+}

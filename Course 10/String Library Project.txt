@@ -1,0 +1,418 @@
+#pragma once
+#include <iostream>
+#include <string>
+#include <cctype>
+#include <vector>
+using namespace std;
+
+class clsString
+{
+private:
+	string _value;
+
+public:
+	clsString()
+	{
+		_value = "";
+	}
+
+	clsString(string _value)
+	{
+		this->_value = _value;
+	}
+
+	void set_value(string _value)
+	{
+		this->_value = _value;
+	}
+
+	string get_value()
+	{
+		return _value;
+	}
+
+
+	__declspec(property(get = get_value, put = set_value)) string value;
+
+	static void printFirstLetterOfEachWord(string str)
+	{
+		bool is_first_letter = true;
+
+		for (int i = 0; i < str.length(); i++)
+		{
+			if (str[i] != ' ' && is_first_letter)
+				cout << str[i] << endl;
+
+			is_first_letter = str[i] == ' ' ? true : false;
+		}
+	}
+
+	void printFirstLetterOfEachWord()
+	{
+		printFirstLetterOfEachWord(_value);
+	}
+
+	static string upperFirstLetterOfEachWord(string str)
+	{
+		bool is_first_letter = true;
+
+		for (int i = 0; i < str.length(); i++)
+		{
+			if (str[i] != ' ' && is_first_letter)
+				str[i] = toupper(str[i]);
+
+			is_first_letter = str[i] == ' ' ? true : false;
+		}
+
+		return str;
+	}
+
+	string upperFirstLetterOfEachWord()
+	{
+		return upperFirstLetterOfEachWord(_value);
+	}
+
+
+	static string lowerFirstLetterOfEachWord(string str)
+	{
+		bool is_first_letter = true;
+
+		for (int i = 0; i < str.length(); i++)
+		{
+			if (str[i] != ' ' && is_first_letter)
+				str[i] = tolower(str[i]);
+
+			is_first_letter = str[i] == ' ' ? true : false;
+		}
+
+		return str;
+	}
+
+	string lowerFirstLetterOfEachWord()
+	{
+		return lowerFirstLetterOfEachWord(_value);
+	}
+
+	static string upperAllWords(string str)
+	{
+		for (int i = 0; i < str.length(); i++)
+			str[i] = toupper(str[i]);
+
+		return str;
+	}
+
+	string upperAllWords()
+	{
+		return upperAllWords(_value);
+	}
+
+	static string lowerAllWords(string str)
+	{
+		for (int i = 0; i < str.length(); i++)
+			str[i] = tolower(str[i]);
+
+		return str;
+	}
+
+	string lowerAllWords()
+	{
+		return lowerAllWords(_value);
+	}
+
+	static char invertCharacterCase(char ch)
+	{
+		return isupper(ch) ? tolower(ch) : toupper(ch);
+	}
+
+	static string invertAllLettersCase(string str)
+	{
+		for (int i = 0; i < str.length(); i++)
+			str[i] = invertCharacterCase(str[i]);
+
+		return str;
+	}
+
+	string invertAllLettersCase()
+	{
+		return invertAllLettersCase(_value);
+	}
+
+	static int stringLength(string str)
+	{
+		return str.length();
+	}
+
+	int stringLength()
+	{
+		return stringLength(_value);
+	}
+
+	static int countCapitalLetters(string str)
+	{
+		int count = 0;
+
+		for (int i = 0; i < str.length(); i++)
+			if (isupper(str[i]))
+				count++;
+
+		return count;
+	}
+
+	int countCapitalLetters()
+	{
+		return countCapitalLetters(_value);
+	}
+
+	static int countSmallLetters(string str)
+	{
+		int count = 0;
+
+		for (int i = 0; i < str.length(); i++)
+			if (islower(str[i]))
+				count++;
+
+		return count;
+	}
+
+	int countSmallLetters()
+	{
+		return countSmallLetters(_value);
+	}
+
+
+	static int countSpecificLetter(string str, char ch, bool match_case = true)
+	{
+		int count = 0;
+
+		for (int i = 0; i < str.length(); i++)
+			if (match_case)
+			{
+				if (str[i] == ch)
+					count++;
+			}
+			else
+				if (tolower(str[i]) == tolower(ch))
+					count++;
+
+		return count;
+	}
+
+	int countSpecificLetter(char ch, bool match_case = true)
+	{
+		return countSpecificLetter(_value, ch, match_case);
+	}
+
+
+
+	static bool isVowel(char ch)
+	{
+		ch = tolower(ch);
+
+		return ((ch == 'a') || (ch == 'e') || (ch == 'i') || (ch == 'o') || (ch == 'u'));
+	}
+
+	static int countVowels(string str)
+	{
+		int count = 0;
+
+		for (int i = 0; i < str.length(); i++)
+			if (isVowel(str[i]))
+				count++;
+
+		return count;
+	}
+
+	int countVowels()
+	{
+		return countVowels(_value);
+	}
+
+	static void printEachWordInString(string str)
+	{
+		string delim = " ";
+
+		cout << "Your String Words are: \n\n";
+		int position = 0;
+		string word = "";
+
+		while ((position = str.find(delim)) != std::string::npos)
+		{
+			word = str.substr(0, position);
+
+			if (word != "")
+				cout << word << endl;
+
+			str.erase(0, position + delim.length());
+		}
+
+		if (str != "")
+			cout << str << endl;
+	}
+
+	void printEachWordInString()
+	{
+		return printEachWordInString(_value);
+	}
+
+	static vector<string> split(string str, string delim)
+	{
+		vector<string> vWords;
+
+		int position = 0;
+		string word = "";
+
+		while ((position = str.find(delim)) != std::string::npos)
+		{
+			word = str.substr(0, position);
+
+			if (word != "")
+				vWords.push_back(word);
+
+
+			str.erase(0, position + delim.length());
+		}
+
+		if (str != "")
+			vWords.push_back(str);
+
+		return vWords;
+	}
+
+	vector<string> split(string delim)
+	{
+		return split(_value, delim);
+	}
+
+	static string trimLeft(string str)
+	{
+		for (int i = 0; i < str.length(); i++)
+			if (str[i] != ' ')
+				return str.substr(i, str.length() - i);
+
+
+		return "";
+	}
+
+	string trimLeft()
+	{
+		return trimLeft(_value);
+	}
+
+	static string trimRight(string str)
+	{
+		for (int i = str.length() - 1; i >= 0; i--)
+			if (str[i] != ' ')
+				return str.substr(0, i + 1);
+
+		return "";
+	}
+	
+	string trimRight()
+	{
+		return trimRight(_value);
+	}
+
+	static string trim(string str)
+	{
+		return trimLeft(trimRight(str));
+	}
+
+	string trim()
+	{
+		return trim(_value);
+	}
+
+	static string joinString(vector<string> vWords, string delim)
+	{
+		string str = "";
+
+		for (string& s : vWords)
+			str = str + s + delim;
+
+		return str.substr(0, str.length() - delim.length());
+	}
+
+	static string joinString(string arrWords[4], int size, string delim)
+	{
+		string str = "";
+
+		for (int i = 0; i < size; i++)
+			str = str + arrWords[i] + delim;
+
+		return str.substr(0, str.length() - delim.length());
+	}
+
+	static string reverseWords(string str)
+	{
+		vector<string> vWords;
+		string s = "";
+
+		vWords = split(str, " ");
+
+		vector<string>::iterator iter = vWords.end();
+
+		while (iter != vWords.begin())
+		{
+			--iter;
+			s += *iter + " ";
+		}
+
+		return s.substr(0, s.length() - 1);
+	}
+
+	string reverseWords()
+	{
+		return reverseWords(_value);
+	}
+
+	static string replaceWords(string str, string to_replace, string replace_to, bool match_case = true)
+	{
+		vector<string> vString = split(str, " ");
+
+		for (string& s : vString)
+		{
+			if (match_case)
+			{
+				if (s == to_replace)
+				{
+					s = replace_to;
+				}
+			}
+			else
+			{
+				if (lowerAllWords(s) == lowerAllWords(to_replace))
+				{
+					s = replace_to;
+				}
+			}
+		}
+
+		return joinString(vString, " ");
+	}
+
+	string replaceWords(string to_replace, string replace_to, bool match_case = true)
+	{
+		return replaceWords(_value, to_replace, replace_to, match_case);
+	}
+
+
+
+	static string removePunct(string str)
+	{
+		string result = "";
+
+		for (int i = 0; i < str.length(); i++)
+			if (ispunct(str[i]))
+				continue;
+			else
+				result += str[i];
+
+		return result;
+	}
+
+	string removePunct()
+	{
+		return removePunct(_value);
+	}
+};
+
